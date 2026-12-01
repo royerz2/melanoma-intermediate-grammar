@@ -74,16 +74,8 @@ scripts also run directly: `CONDA_BASE=~/miniforge3 bash slurm/10_fig1.slurm`.
 # once, on a login node
 cd $VSC_DATA && git clone https://github.com/<user>/melanoma-intermediate-grammar.git
 cd melanoma-intermediate-grammar
-curl -fsSLO https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
-bash Miniforge3-Linux-x86_64.sh -b -p $VSC_DATA/miniforge3
-source $VSC_DATA/miniforge3/etc/profile.d/conda.sh
-mamba env create -f environment.yml
-conda activate melgrammar
-python -m ipykernel install --user --name melgrammar     # kernel for Open OnDemand JupyterLab
-python -c "import pyBigWig, pybedtools; print('ok')"; fimo --version
-
-bash scripts/vsc_check.sh | tee logs/vsc_check.txt      # then fill config/vsc.env
-cp config/vsc.env.example config/vsc.env               # CLUSTER, CPU_PARTITION, GPU_PARTITION
+bash scripts/vsc_setup.sh 2>&1 | tee logs/vsc_setup.txt   # Miniforge, env, kernel, tests, cluster report
+# then put CLUSTER / CPU_PARTITION / GPU_PARTITION from that report into config/vsc.env
 ```
 
 Data: run `python scripts/download.py --dry-run` on the login node first. If compute nodes
