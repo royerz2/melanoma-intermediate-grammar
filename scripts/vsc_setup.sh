@@ -24,7 +24,7 @@ source "$CONDA_BASE/etc/profile.d/conda.sh"
 
 if ! conda env list | awk '{print $1}' | grep -qx melgrammar; then
   echo "== creating environment melgrammar (10-15 min)"
-  mamba env create -y -f environment.yml
+  "$CONDA_BASE/bin/mamba" env create -y -f environment.yml   # mamba is not on PATH after conda.sh
 else
   echo "== environment melgrammar present"
 fi
