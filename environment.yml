@@ -18,7 +18,7 @@ dependencies:
   # plotting
   - matplotlib
   - seaborn
-  - pygenometracks
+  - pygenometracks>=3.9         # the unpinned solve picks 3.3 (2020), not built for current matplotlib
   # genomics I/O and tools
   - pybigwig
   - pybedtools
