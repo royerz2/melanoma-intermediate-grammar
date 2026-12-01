@@ -22,12 +22,26 @@ references:
     url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_48/gencode.v48.basic.annotation.gtf.gz
     path: data/ref/gencode.v48.basic.annotation.gtf.gz
     md5sums_url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_48/MD5SUMS
+  # ENST00000496285 (LINC00518-206) is not tagged "basic", so the locus check needs the
+  # comprehensive annotation as well.
+  gencode_gtf_comprehensive:
+    url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_48/gencode.v48.annotation.gtf.gz
+    path: data/ref/gencode.v48.annotation.gtf.gz
+    md5sums_url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_48/MD5SUMS
   blacklist:
     url: https://raw.githubusercontent.com/Boyle-Lab/Blacklist/master/lists/hg38-blacklist.v2.bed.gz
     path: data/ref/hg38-blacklist.v2.bed.gz
   jaspar_meme:
     url: https://jaspar.elixir.no/download/data/2024/CORE/JASPAR2024_CORE_vertebrates_non-redundant_pfms_meme.txt
     path: data/ref/JASPAR2024_CORE_vertebrates_non-redundant_pfms_meme.txt
+
+# Optional inputs, not part of the 56-file core set: python scripts/download.py --only extra
+extras:
+  # Bulk RNA-seq, NTC vs SOX10 knockdown at 72 h in 6 lines (incl. MM057, MM087), DESeq2-style
+  # normalised counts, genes x 12 samples (Wouters 2020, GEO GSE134432 supplementary file).
+  gse134432_sox10kd_rnaseq:
+    url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE134nnn/GSE134432/suppl/GSE134432_bulkRNASeq_SOX10KD_normalized_counts.tsv.gz
+    path: data/raw/geo/GSE134432_bulkRNASeq_SOX10KD_normalized_counts.tsv.gz
 
 paths:
   samples: config/samples.tsv
@@ -39,13 +53,15 @@ paths:
   results: results
   logs: logs
 
-# LINC00518 (LENOX). GENCODE v48 transcript ENST00000496285, minus strand.
-# Genome-browser style (1-based, inclusive). BED equivalent: start - 1, end.
+# LINC00518 (LENOX). GENCODE v48 transcript ENST00000496285 (LINC00518-206), minus strand,
+# coordinates as in gencode.v48.annotation.gtf.gz (1-based, inclusive; BED = start - 1, end).
+# The task brief gave chr6:10,428,375-10,435,009; v48 has 10,429,255-10,435,017 (TSS 8 bp
+# further 5'). The GTF is taken as authoritative (WORKLOG 2026-12-01).
 # Earlier work used 104,350,000 (10x error); code asserts 10.40 Mb < locus < 10.46 Mb.
 linc00518:
   chrom: chr6
-  start: 10428375
-  end: 10435009
+  start: 10429255
+  end: 10435017
   strand: "-"
   transcript_id: ENST00000496285
   gene_name: LINC00518
@@ -73,3 +89,9 @@ analysis:
   bootstrap: 1000
   seed: 20261201
   promoter_halfwidth: 500         # bp around TSS
+  # SOX10-KD fold change (x_t + c) / (x_0 + c). c = 1 as in log2(x + 1) of Figure 1. Set from
+  # signal scale only: 0 h libraries have lower background (median over consensus peaks 0.055)
+  # than 24-72 h (0.18-0.28) while the 99th percentile is ~5 throughout (WORKLOG 2026-12-01).
+  kd_pseudocount: 1.0
+  # Second genome-wide comparator: peaks at or above this quantile of the line's 0 h signal.
+  kd_accessible_quantile: 0.90

@@ -22,7 +22,7 @@ are the hub's own `culture_cohort` subgroups in `hg38/trackDB.txt`.
 | mesenchymal_like (MES) | MM029, MM047, MM099 |
 
 `config/samples.tsv` lists all 17 tracks (9 baseline, 8 SOX10-KD) with their URLs.
-References are hg38 FASTA and chrom sizes (UCSC), GENCODE v48 basic, the ENCODE blacklist v2
+References are hg38 FASTA and chrom sizes (UCSC), GENCODE v48 basic and comprehensive (the latter only for ENST00000496285, which is not tagged basic), the ENCODE blacklist v2
 (Amemiya et al. 2019) and JASPAR 2024 CORE vertebrates non-redundant. Every downloaded
 file is recorded in `config/manifest.tsv` with its sha256.
 
