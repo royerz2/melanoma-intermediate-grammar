@@ -29,3 +29,52 @@ RTX 5060 Ti), `vsc` = KU Leuven Tier-2, `laptop` = M2 MacBook.
 
 - rig: `python scripts/download.py --dry-run`: 56 targets, 3.20 GB (GENCODE size unknown:
   EBI returns no Content-Length on HEAD).
+- rig: first full download (git 2308d4b + uncommitted download.py): all 56 files fetched
+  (one UCSC TLS drop on hg38.fa.gz at 716 MB, resumed by the retry loop), then crashed
+  writing the manifest: `'path' is both an index level and a column label` (pandas 3.1).
+  Fixed in download.py; manifest not yet written, so checksums still to be recorded.
+- Hub peak files are BED3: `MM001_BL_peaks.filt.bed` and `MM001_BL_peaks.bb` (bigBedToBed)
+  both have 155,438 rows x 3 columns, no summit, no score. Consequences for Brief 3: peaks
+  are midpoint-centred; the Corces iterative selection ranks windows by their own sample's
+  mean bigWig signal (score per million) instead of MACS2 significance.
+- GENCODE v48: `ENST00000496285` is absent from `gencode.v48.basic.annotation.gtf.gz` (0
+  matches). It is LINC00518-206 in the comprehensive `gencode.v48.annotation.gtf.gz`:
+  chr6:10,429,255-10,435,017 (-), exons 10,434,513-10,435,017 / 10,434,248-10,434,426 /
+  10,429,255-10,430,313. The brief's locus chr6:10,428,375-10,435,009 differs (TSS 8 bp,
+  3' end 880 bp). Decision: GTF is authoritative; config locus set to the v48 coordinates;
+  comprehensive GTF added as a 6th reference (manifest now 57 rows, not 56).
+- ORF chr6:10,434,515-10,434,542 is 28 nt inclusive while described as 27 nt; run_fig3.py
+  now translates both readings from hg38 and prints which encodes LLMRPLRIK.
+- GSE134432 has `GSE134432_bulkRNASeq_SOX10KD_normalized_counts.tsv.gz` (genes x 12: NTC vs
+  SOX10KD at 72 h for MM001, MM011, MM031, MM057, MM074, MM087; LINC00518 row present).
+  Added as an opt-in download (`--only extra`) for the optional Figure 3 RNA panel.
+- Environment: unpinned solve gave pyGenomeTracks 3.3 (2020) with matplotlib 3.10; pinned
+  `pygenometracks>=3.9` (resolves 3.9 + matplotlib 3.8.4). Commit fa7bb45.
+
+## 2026-12-01 — Brief 3: debug run on the rig (not the reported result)
+
+Run before checksums were recorded, to find bugs. Parameters were fixed in config.yaml
+before this run and were not changed after it. Key numbers (to be confirmed by the VSC run):
+- Consensus: 473,151 peaks, all 500 bp, 0 blacklist overlaps (inside 50k-500k, near the top:
+  ~155k peaks per sample, no replicate filter; median mean0 per peak 0.03-0.06).
+- Spearman (log2+QN): mean within MEL 0.529, within MES 0.733, MEL-MES 0.308.
+- Marker promoters (raw mean0, state means): TYR MEL 0.313 / INT 0.427 / MES 0.043;
+  MLANA 0.275 / 0.175 / 0.009; AXL 0.044 / 0.082 / 1.194. Check PASS.
+- H1, log2+QN, all lines: t = 0.618; INT mean a = 0.825, R2 = 0.779; 642 peaks above t in
+  all 3 INT lines vs 1.6 expected under independence; other 83 triples median 4, max 627
+  (MM011+MM057+MM087); empirical p = 0.012 (INT triple ranks first).
+  log2 without QN: INT triple 631, but MM011+MM057+MM074 = 724 (INT triple ranks second).
+  No MM099: 688 vs max 658 (QN). Single-line fits: INT R2 0.59-0.73 vs held-out MEL
+  0.50-0.71; peaks above t per INT line 5.9k-9.5k vs held-out MEL 5.2k-11.0k.
+- Reading: the excess is shared across INT lines, and comparably shared between two INT
+  lines and MM011. Added descriptive outputs (overlap of the INT set with each held-out
+  pure line's excess; max over pure-only triples) to make this explicit. No threshold changed.
+- SOX10-KD QC (20k random consensus peaks): median mean0 at 0 h 0.055 (MM057) / 0.060
+  (MM087) vs 0.18-0.28 at 24-72 h; 99th percentile ~4.5-5.4 at every time point. The 0 h
+  libraries have lower background. Set `kd_pseudocount: 1.0` and added a second genome-wide
+  comparator (peaks >= 90th percentile of 0 h signal) before computing any locus fold change.
+
+## 2026-12-01 — Decision: production runs on the VSC
+
+User decision: run Briefs 2-5 on the VSC rather than the rig. Code pushed; the VSC runs
+are the reported results. Figure 2 and Figure 3 have not completed a run anywhere yet.
