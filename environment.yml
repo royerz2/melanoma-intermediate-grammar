@@ -1,0 +1,42 @@
+# Conda environment for the whole project (Briefs 1-6).
+# Create:  mamba env create -f environment.yml
+# Lock:    mamba env export -n melgrammar --no-builds > environment.lock.yml
+# The GPU environment for Stage 4 (CREsted) is separate and not defined here.
+name: melgrammar
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.11
+  # numerics and tables
+  - numpy
+  - pandas
+  - scipy
+  - statsmodels
+  - scikit-learn
+  # plotting
+  - matplotlib
+  - seaborn
+  - pygenometracks
+  # genomics I/O and tools
+  - pybigwig
+  - pybedtools
+  - bedtools
+  - samtools                     # faidx for hg38.fa
+  - ucsc-bigwigaverageoverbed
+  - ucsc-bigbedtobed
+  - meme                         # FIMO, fasta-get-markov
+  - pyfaidx
+  # plumbing
+  - pyyaml
+  - requests
+  - tqdm
+  - pytest
+  # notebook
+  - jupyterlab
+  - ipykernel
+  - nbstripout
+  - pip
+  - pip:
+      - -e .                     # installs src/melgrammar in editable mode

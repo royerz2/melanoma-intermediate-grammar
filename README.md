@@ -1,0 +1,118 @@
+# melanoma-intermediate-grammar
+
+Melanoma cultures fall into melanocytic (MEL), intermediate (INT) and mesenchymal-like (MES)
+states. This project asks whether the intermediate state has its own DNA-sequence grammar
+in its accessible chromatin, or whether its accessibility is just a dosage mixture of the
+MEL and MES grammars. The null hypothesis, that it is a mixture, is the one we try hardest
+to confirm, with thresholds calibrated on held-out pure lines before the intermediate lines
+are looked at.
+
+## Data
+
+Bulk Omni-ATAC-seq of 9 short-term melanoma cultures, 3 per state, one sample each
+(Wouters et al. 2020, *Nat Cell Biol*, doi:10.1038/s41556-020-0547-3), plus a SOX10
+knockdown time course (0/24/48/72 h) in MM057 and MM087. Files come in hg38 from the Aerts
+lab track hub, <https://ucsctracks.aertslab.org/papers/wouters_human_melanoma>; state labels
+are the hub's own `culture_cohort` subgroups in `hg38/trackDB.txt`.
+
+| state | cultures |
+|---|---|
+| melanocyte_like (MEL) | MM001, MM011, MM031 |
+| intermediate (INT) | MM057, MM074, MM087 |
+| mesenchymal_like (MES) | MM029, MM047, MM099 |
+
+`config/samples.tsv` lists all 17 tracks (9 baseline, 8 SOX10-KD) with their URLs.
+References are hg38 FASTA and chrom sizes (UCSC), GENCODE v48 basic, the ENCODE blacklist v2
+(Amemiya et al. 2019) and JASPAR 2024 CORE vertebrates non-redundant. Every downloaded
+file is recorded in `config/manifest.tsv` with its sha256.
+
+## Layout
+
+```
+config/       config.yaml (URLs, paths, fixed analysis parameters), samples.tsv, manifest.tsv
+src/melgrammar/  library code; paths.py resolves everything relative to the repo root
+scripts/      entry points (download, inspect, run_fig1..3, VSC helpers)
+slurm/        one job script per stage; submit with scripts/submit.sh
+notebooks/    the submission notebook (renders from committed result tables)
+data/         raw/, ref/, processed/  (gitignored, re-created by scripts/download.py)
+results/      one folder per figure: tables, figures, summary.md, run_info.txt
+logs/         job logs (gitignored)
+WORKLOG.md    dated record of every run: host, commit, command, key numbers
+```
+
+## Environment
+
+```bash
+mamba env create -f environment.yml          # installs src/melgrammar in editable mode
+conda activate melgrammar
+pytest -q                                    # unit tests
+```
+
+`environment.lock.yml` records the exact versions the results were produced with
+(linux-64). Recreate from it with `mamba env create -f environment.lock.yml && pip install -e .`.
+MEME and the UCSC tools have no native osx-arm64 builds; on Apple Silicon use
+`CONDA_SUBDIR=osx-64` or run on Linux.
+
+## Running
+
+Each stage is one script; the Slurm file runs the same command.
+
+| stage | command | job script | output |
+|---|---|---|---|
+| download + checksums | `python scripts/download.py` | `slurm/00_download.slurm` | `data/`, `config/manifest.tsv` |
+| input inspection | `python scripts/inspect_inputs.py` | (in 00) | `results/inputs_inspection.txt` |
+| Figure 1: mixture test | `python scripts/run_fig1.py` | `slurm/10_fig1.slurm` | `results/fig1_mixture/` |
+| Figure 2: motif co-occurrence | `python scripts/run_fig2.py` | `slurm/20_fig2.slurm` | `results/fig2_cooccurrence/` |
+| Figure 3: LINC00518 locus | `python scripts/run_fig3.py` | `slurm/30_fig3.slurm` | `results/fig3_locus/` |
+
+Locally (or on any Linux machine), run the commands in order. Without Slurm the job
+scripts also run directly: `CONDA_BASE=~/miniforge3 bash slurm/10_fig1.slurm`.
+
+### On the VSC (KU Leuven)
+
+```bash
+# once, on a login node
+cd $VSC_DATA && git clone https://github.com/<user>/melanoma-intermediate-grammar.git
+cd melanoma-intermediate-grammar
+curl -fsSLO https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
+bash Miniforge3-Linux-x86_64.sh -b -p $VSC_DATA/miniforge3
+source $VSC_DATA/miniforge3/etc/profile.d/conda.sh
+mamba env create -f environment.yml
+conda activate melgrammar
+python -m ipykernel install --user --name melgrammar     # kernel for Open OnDemand JupyterLab
+python -c "import pyBigWig, pybedtools; print('ok')"; fimo --version
+
+bash scripts/vsc_check.sh | tee logs/vsc_check.txt      # then fill config/vsc.env
+cp config/vsc.env.example config/vsc.env               # CLUSTER, CPU_PARTITION, GPU_PARTITION
+```
+
+Data: run `python scripts/download.py --dry-run` on the login node first. If compute nodes
+have no outbound internet (test with the `srun` line `vsc_check.sh` prints), download on the
+login node with `nice -n 19 python scripts/download.py` (3.2 GB, ~40 min at the hub's
+speed); otherwise `scripts/submit.sh slurm/00_download.slurm`.
+
+Jobs: `scripts/submit.sh slurm/10_fig1.slurm`. The account (`lp_edu_comparativegenomics`),
+cluster and partition come from `config/vsc.env`. The course reservation exists only on
+8 Dec 2026, 14-16h: submit with `RESERVE=1 scripts/submit.sh ...` in that window only.
+
+## Known limitations
+
+- **n = 1 per culture, 3 cultures per state.** Per-line values are plotted, not tested as
+  if they were replicates. Every claim about "the intermediate state" is repeated leaving
+  out each of the 9 lines. A held-out-chromosome split would not detect a result driven by
+  cell-line identity rather than state.
+- **Batch.** MM099 (MES) was sequenced on a NovaSeq, the other 8 on a NextSeq. Figure 1 is
+  repeated without MM099, and leave-one-line-out covers it for Figures 2-3.
+- **Two normalisations on the hub.** The 9 baseline bigWigs and the 8 SOX10-KD bigWigs
+  (`RIP_norm`) are scaled differently and are never put on one axis or in one matrix.
+- **MM074** has two GEO replicates but one hub bigWig and one peak file; it is one sample.
+- **Peak files are BED3** (no summits, no scores); consensus peaks are midpoint-centred
+  and ranked by their own sample's signal (see `src/melgrammar/fig1/consensus.py`).
+
+## Status
+
+See `WORKLOG.md` for what has been run and what it produced.
+
+## License
+
+MIT (see `LICENSE`).

@@ -1,0 +1,75 @@
+# Single source of truth for URLs, paths and analysis parameters.
+# All paths are relative to the repository root (resolved by src/melgrammar/paths.py).
+# Parameters under `analysis` are fixed before any intermediate-line result is looked at
+# (pitfall 6 in AGENTS.md). Change them only with a WORKLOG.md entry saying why.
+
+genome: hg38
+
+hub:
+  base_url: https://ucsctracks.aertslab.org/papers/wouters_human_melanoma
+  # Hub files are mirrored under data/raw/hub/ with the same relative path as on the server,
+  # e.g. {base_url}/hg38/bw/MM001_BL.bw -> data/raw/hub/hg38/bw/MM001_BL.bw
+
+references:
+  # name: {url, path[, md5sums_url]}. md5sums_url: publisher checksum file verified on download.
+  hg38_fasta:
+    url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
+    path: data/ref/hg38.fa.gz
+  hg38_chrom_sizes:
+    url: https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.chrom.sizes
+    path: data/ref/hg38.chrom.sizes
+  gencode_gtf:
+    url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_48/gencode.v48.basic.annotation.gtf.gz
+    path: data/ref/gencode.v48.basic.annotation.gtf.gz
+    md5sums_url: https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_48/MD5SUMS
+  blacklist:
+    url: https://raw.githubusercontent.com/Boyle-Lab/Blacklist/master/lists/hg38-blacklist.v2.bed.gz
+    path: data/ref/hg38-blacklist.v2.bed.gz
+  jaspar_meme:
+    url: https://jaspar.elixir.no/download/data/2024/CORE/JASPAR2024_CORE_vertebrates_non-redundant_pfms_meme.txt
+    path: data/ref/JASPAR2024_CORE_vertebrates_non-redundant_pfms_meme.txt
+
+paths:
+  samples: config/samples.tsv
+  manifest: config/manifest.tsv
+  raw_hub: data/raw/hub
+  peaks_bed: data/raw/peaks_bed          # bigBedToBed output of every .bb
+  hg38_fa: data/ref/hg38.fa              # gunzipped copy of hg38.fa.gz, samtools-faidx indexed
+  processed: data/processed
+  results: results
+  logs: logs
+
+# LINC00518 (LENOX). GENCODE v48 transcript ENST00000496285, minus strand.
+# Genome-browser style (1-based, inclusive). BED equivalent: start - 1, end.
+# Earlier work used 104,350,000 (10x error); code asserts 10.40 Mb < locus < 10.46 Mb.
+linc00518:
+  chrom: chr6
+  start: 10428375
+  end: 10435009
+  strand: "-"
+  transcript_id: ENST00000496285
+  gene_name: LINC00518
+  plot_start: 10415000
+  plot_end: 10450000
+  # 27-nt LLMRPLRIK ORF (Gambi et al. 2022), 1-based inclusive.
+  orf_start: 10434515
+  orf_end: 10434542
+
+states:
+  melanocyte_like: [MM001, MM011, MM031]
+  intermediate: [MM057, MM074, MM087]
+  mesenchymal_like: [MM029, MM047, MM099]
+
+analysis:
+  canonical_chroms: [chr1, chr2, chr3, chr4, chr5, chr6, chr7, chr8, chr9, chr10, chr11, chr12,
+                     chr13, chr14, chr15, chr16, chr17, chr18, chr19, chr20, chr21, chr22, chrX]
+  peak_width: 500                 # bp, summit-centred
+  residual_quantile: 0.99         # threshold t = this quantile of held-out pure-line residuals
+  region_set_n: 2000              # N per motif region set; sensitivity at 1000 and 5000
+  region_set_n_sensitivity: [1000, 5000]
+  gc_bins: 10
+  fimo_thresh: 1.0e-4
+  markov_order: 1                 # background model order for fasta-get-markov
+  bootstrap: 1000
+  seed: 20261201
+  promoter_halfwidth: 500         # bp around TSS
