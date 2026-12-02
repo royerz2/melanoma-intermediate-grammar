@@ -154,7 +154,7 @@ are the reported results. Figure 2 and Figure 3 have not completed a run anywher
   INT vs MES OR 1.15 p = 0.36. N sensitivity (1000/2000/5000): INT 0.109 throughout; MEL
   0.127/0.112/0.109; MES 0.093/0.096/0.092.
 - Leave-one-line-out: INT > MEL and INT > MES in 5 of 10 folds; fails in all lines, -MM001,
-  -MM074, -MM029, -MM047. INT set size per fold 393-2000 (-MM011: 1,615; -MM074: 2,000 cap).
+  -MM074, -MM029, -MM047. [Miscounted: it is 4 of 10, -MM099 also fails; see VSC run 2.] INT set size per fold 393-2000 (-MM011: 1,615; -MM074: 2,000 cap).
   H3 criterion: False.
 - INT set vs its background (log2, BH q): AP-1 +0.53 (***), MITF/TFE -0.71 (*), RXR -0.62
   (***), SOXE +0.33 (n.s.), NFAT +0.16 (n.s.), EGR +0.29 (n.s.).
@@ -170,3 +170,24 @@ are the reported results. Figure 2 and Figure 3 have not completed a run anywher
 - A local VSC commit (faad5c7, not pushed) had author email "<your GitHub email>" (a
   placeholder from the instructions) and partial Figure 3 output; to be redone after the
   Figure 3 re-run.
+
+## 2026-12-02 — VSC production run 2 and results (laptop, 7da9e1e)
+
+- Jobs on wice: 63045137 10_fig1 and 63045138 20_fig2 (de28227, run 1 above); 63051864
+  30_fig3 (b2c0fa8) COMPLETED 00:01:30, MaxRSS 398 MB. User committed results/ on the VSC
+  as 7da9e1e and pushed.
+- Inputs: fingerprint of config/manifest.tsv (sha256 of sorted path + sha256 columns) is
+  30415336c1067484 on both the VSC (committed manifest) and the rig: identical downloads.
+- Outputs: VSC run_info summaries match the rig for all three figures; rig and VSC
+  lolo_folds.tsv identical. Numbers as in the rig entries above (642 peaks, t = 0.618,
+  p = 0.012; MEL+AP-1 INT 0.109, q = 0.14; promoter 72 h FC 0.426 / 0.552).
+- Correction: Figure 2 leave-one-line-out passes in 4 of 10 folds (-MM011, -MM031, -MM057,
+  -MM087), not 5; the -MM099 fold has INT 0.1095 < MEL 0.1115. The rig entry was a miscount,
+  not a different result. H3 criterion was False either way.
+- Wrote results/fig{1,2,3}*/summary.md from the committed tables (each number re-read from
+  the .tsv / run_info.txt before writing). Verdicts: H1 not rejected (shared INT excess of
+  642 peaks, a third also open in MM011; ranks 2nd without QN); H3 rejected; H5 supported,
+  with the MLANA/MM087 control failure and CTCF 1.55x stated.
+- 7da9e1e carries author email "<your GitHub email>" (repo-local git config on the VSC);
+  fixing it needs a force-push, left to the user.
+
