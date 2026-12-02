@@ -32,7 +32,7 @@ locus.assert_linc00518(C["start"], C["end"])        # 10.40 Mb < locus < 10.46 M
 locus.assert_linc00518(C["plot_start"], C["plot_end"])
 LOC = locus.linc00518()
 
-MEL_CONTROLS = ["TYR", "MLANA", "PMEL"]              # SOX10-dependent: expected to close
+MEL_CONTROLS = ["TYR", "MLANA", "PMEL"]              # SOX10-dependent: expected to close (+ MITF-M)
 MES_CONTROLS = ["AXL", "SERPINE1"]                   # expected not to close, or to open
 RNA_GENES = ["LINC00518", "SOX10", "MITF", "TYR", "MLANA", "PMEL", "AXL", "SERPINE1"]
 
@@ -80,21 +80,13 @@ def regions(tx, bed, A) -> pd.DataFrame:
 
 
 def control_promoters(A) -> pd.DataFrame:
-    """TYR, MLANA, PMEL, AXL, SERPINE1 canonical TSS; MITF = the TSS most accessible in MEL."""
+    """TYR, MLANA, PMEL, AXL, SERPINE1 (Ensembl_canonical TSS) and MITF-M (named transcript)."""
     tss = locus.canonical_tss(MEL_CONTROLS + MES_CONTROLS)
-    prom = locus.promoter_bed(tss, A["promoter_halfwidth"])
-    mitf = quant.mitf_promoter_candidates()
-    mprom = locus.promoter_bed(mitf.assign(gene_name=[f"MITF_{t}" for t in mitf["transcript_id"]]),
-                               A["promoter_halfwidth"]).drop_duplicates("name")
-    bl = paths.baseline()
-    mel = bl[bl["state"] == "melanocyte_like"]
-    sig = signal.signal_matrix(dict(zip(mel["culture"], mel["signal_path"])), mprom).mean(axis=1)
-    print("MITF TSS candidates (mean MEL raw signal, TSS +/- 500 bp):")
-    print(pd.concat([mitf.set_index("transcript_id")["tss"],
-                     sig.rename(lambda s: s.replace("MITF_", ""))], axis=1).round(3).to_string())
-    best = sig.idxmax()
-    print(f"MITF promoter used: {best}")
-    return pd.concat([prom, mprom[mprom["name"] == best].assign(name="MITF")], ignore_index=True)
+    mitf = quant.transcript_tss(paths.config()["controls"]["mitf_m_transcript"], "MITF")
+    tss = pd.concat([tss, mitf], ignore_index=True)
+    print("control promoters (TSS, 1-based):\n" + tss[["gene_name", "transcript_id", "chrom", "strand", "tss"]]
+          .to_string(index=False))
+    return locus.promoter_bed(tss, A["promoter_halfwidth"])
 
 
 def main() -> int:
@@ -196,7 +188,7 @@ def main() -> int:
     summary["promoter_percentile_72h_all"] = pp["pct_all_peaks"].round(2).to_dict()
     summary["promoter_percentile_72h_accessible"] = pp["pct_accessible_peaks"].round(2).to_dict()
 
-    mel_ok = {g: bool(all(fc.loc[g, f"{l}_72h"] < 1 for l in ("MM057", "MM087"))) for g in MEL_CONTROLS}
+    mel_ok = {g: bool(all(fc.loc[g, f"{l}_72h"] < 1 for l in ("MM057", "MM087"))) for g in MEL_CONTROLS + ["MITF"]}
     print(f"positive controls decrease 0->72 h in both lines: {mel_ok}")
     summary["mel_controls_decrease"] = mel_ok
     if not all(mel_ok.values()):

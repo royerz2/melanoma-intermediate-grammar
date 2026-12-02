@@ -72,11 +72,11 @@ def from_tables(outdir: Path, state: dict[str, str], pure_lines: set[str],
                    color=STATE_COLOURS[state[line]], label=f"{line} ({STATE_SHORT[state[line]]})")
     ax[1].axvline(t, color="k", lw=1)
     ax[1].set_yscale("log")
-    ax[1].text(t, ax[1].get_ylim()[1], f" t = {t:.2f}", va="top")
+    ax[1].text(t, 2e-4, f" t = {t:.2f}", va="bottom")
     ax[1].set_xlabel("residual (observed − mixture fit)")
     ax[1].set_ylabel("density")
     ax[1].set_title("B  residuals; dotted = pure line held out", loc="left")
-    ax[1].legend(fontsize=7, ncol=2)
+    ax[1].legend(fontsize=7, ncol=2, loc="lower left")
 
     # C. peaks above t in all three lines: intermediate triple vs every other triple
     other = null[~null["is_target"]].copy()
@@ -93,6 +93,7 @@ def from_tables(outdir: Path, state: dict[str, str], pure_lines: set[str],
     ax[2].set_xlim(-1, 1)
     ax[2].set_xticks([])
     ax[2].set_yscale("symlog", linthresh=10)
+    ax[2].set_ylim(0, max(obs, other["observed"].max()) * 3)
     ax[2].set_ylabel("peaks with residual > t in all 3 lines")
     ax[2].set_title(f"C  intermediate triple vs {len(other)} other triples", loc="left")
     ax[2].legend(fontsize=7, loc="upper left")

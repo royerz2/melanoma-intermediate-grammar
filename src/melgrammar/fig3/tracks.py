@@ -75,7 +75,7 @@ def write_ini(out: Path, genes_gtf: Path, orf_bed: Path, baseline: list[dict], k
               base_max: float, kd_max: float) -> None:
     """baseline / kd: dicts with keys title, bw, colour (and peaks for baseline)."""
     parts = ["[x-axis]\nwhere = top\nfontsize = 9\n",
-             f"[genes]\nfile = {rel(genes_gtf)}\nfile_type = gtf\ntitle = GENCODE v48 basic\n"
+             f"[genes]\nfile = {rel(genes_gtf)}\nfile_type = gtf\ntitle = GENCODE v48 basic + ENST00000496285\n"
              "prefered_name = gene_name\nmerge_transcripts = false\nheight = 4\nfontsize = 8\n"
              "style = UCSC\n",
              f"[ORF]\nfile = {rel(orf_bed)}\ntitle = LLMRPLRIK ORF\ncolor = black\nheight = 0.4\n"
@@ -90,7 +90,7 @@ def write_ini(out: Path, genes_gtf: Path, orf_bed: Path, baseline: list[dict], k
     parts.append("[spacer]\nheight = 0.6\n")
     for t in kd:
         parts.append(f"[{t['title']}]\nfile = {rel(t['bw'])}\ntitle = {t['title']}\ncolor = {t['colour']}\n"
-                     f"min_value = 0\nmax_value = {kd_max}\nheight = 1.0\nnumber_of_bins = 700\n"
+                     f"min_value = 0\nmax_value = {kd_max}\nheight = 1.3\nnumber_of_bins = 700\n"
                      "nans_to_zeros = true\nsummary_method = mean\nshow_data_range = true\n")
     parts.append(f"[ORF highlight]\nfile = {rel(orf_bed)}\ntype = vlines\n")
     out.write_text("\n".join(parts))

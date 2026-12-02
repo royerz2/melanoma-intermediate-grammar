@@ -91,3 +91,36 @@ are the reported results. Figure 2 and Figure 3 have not completed a run anywher
   SSH session was dropped. Switched to conda (libmamba solver) with
   `CONDA_FETCH_THREADS=2`; script now rebuilds an env that does not import; run with nohup
   (de0aec3).
+
+## 2026-12-02 — rig test runs of Briefs 2, 3, 5 (git 17ab5a1 + fixes below)
+
+- Download pass 2: 57 targets, gencode.v48.annotation.gtf.gz fetched; publisher MD5 OK for
+  both GENCODE files; 57 sha256 recorded; 17 .bb converted; hg38.fa indexed (455 seqs).
+  `--only extra`: 1 recorded (58 rows). Pass 3: `57 verified, 0 recorded, 0 MISMATCHED`.
+- inspect_inputs: all 17 bigWigs chr6 = 170,805,979 (hg38). Baseline peak widths
+  149-2,244 bp, median 225-287, 95th pct <= 736: midpoint 500 bp windows cover most peaks.
+- Figure 1 re-run reproduces the debug numbers exactly (642 peaks, t = 0.618). New outputs:
+  max over the 20 pure-only triples = 19 (QN) / 44 (no QN). Fraction of the 642 INT-specific
+  peaks also above t in each held-out pure line: MM011 0.344 (all peaks: 0.023), MM031 0.170
+  (0.011), MM001 0.039 (0.013), MM099 0.050, MM047 0.005, MM029 0.002.
+- Figure 3 first complete run:
+  - ENST00000496285.7 exons all inside chr6:10,429,255-10,435,017. ORF: both readings
+    (28 nt as given, 27 nt from +1) translate to LLMRPLRIK on the minus strand.
+  - Tracks render; gene model visible; 17 GTF transcripts in window.
+  - Bug: "most MEL-accessible MITF TSS" chose MITF-A (ENST00000642352, chr3:69,739,482,
+    MEL mean 0.700) over MITF-M (chr3:69,936,5xx, 0.257); MITF then did not close (0.91-1.11).
+    MITF-M identified in the GTF as ENST00000394351 (CDS 1,257 nt = 419 aa, MANE Plus
+    Clinical); now named in config.yaml `controls`. Re-run: MITF-M 72 h FC 0.419 (MM057),
+    0.464 (MM087).
+  - ACCEPTANCE CHECK FAILS for MLANA in MM087: 72 h FC 1.019 (MM057 0.884). TYR 0.721/0.693,
+    PMEL 0.866/0.851 pass. MLANA promoter is barely accessible in MM087 at baseline (raw
+    mean0 0.082, lowest of the INT lines) and GSE134432 RNA shows MLANA -3.37 log2 at 72 h in
+    MM087, so the knockdown itself worked; the ATAC readout at that promoter is near
+    background, where the 0 h background shift dominates. Reported to user, not hidden.
+  - LINC00518 promoter 72 h FC 0.426 (MM057), 0.552 (MM087); percentile among all consensus
+    peaks 1.5 / 2.4, among peaks accessible at 0 h 15.2 / 23.8. Peak chr6_10434611_10435111
+    (over the TSS): 0.317 / 0.443, percentiles 0.6 / 1.3 (all), 6.3 / 13.0 (accessible).
+  - RNA (GSE134432, 72 h log2 KD/NTC): LINC00518 -2.87 (MM057), -2.63 (MM087); range
+    -0.70 to -3.17 across all 6 lines.
+- Figure fixes: Figure 1 panel C y-limit clipped the INT triple; panel B label overlapped the
+  legend. KD track height increased.

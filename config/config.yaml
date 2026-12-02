@@ -71,6 +71,14 @@ linc00518:
   orf_start: 10434515
   orf_end: 10434542
 
+# Control promoters for Figure 3. MITF has two promoters ~197 kb apart: MITF-A (ubiquitous;
+# the Ensembl_canonical / MANE Select transcript ENST00000352241, 526 aa) and MITF-M, the
+# melanocyte-specific SOX10 target. MITF-M is ENST00000394351 (CDS 1,257 nt = 419 aa in the
+# v48 basic GTF, MANE Plus Clinical; TSS chr3:69,936,592). Picking the most accessible MITF
+# TSS selects MITF-A instead (rig debug run, WORKLOG 2026-12-02).
+controls:
+  mitf_m_transcript: ENST00000394351
+
 states:
   melanocyte_like: [MM001, MM011, MM031]
   intermediate: [MM057, MM074, MM087]

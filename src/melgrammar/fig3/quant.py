@@ -36,9 +36,11 @@ def fold_change(kd: pd.DataFrame, samples: pd.DataFrame, pseudocount: float) -> 
     return pd.DataFrame(cols)
 
 
-def mitf_promoter_candidates() -> pd.DataFrame:
-    """All distinct TSSs of MITF transcripts in GENCODE v48 basic (1-based)."""
-    tx = locus.read_gtf("transcript", {"MITF"})
-    tx["tss"] = [locus.tss_1based(s, e, st) for s, e, st in zip(tx["start"], tx["end"], tx["strand"])]
-    return tx.drop_duplicates("tss")[["gene_name", "transcript_id", "chrom", "strand", "start", "end", "tss"]] \
-        .reset_index(drop=True)
+def transcript_tss(transcript_id: str, gene: str) -> pd.DataFrame:
+    """TSS (1-based) of one named transcript from the basic GTF, in canonical_tss() format."""
+    tx = locus.read_gtf("transcript", {gene})
+    tx = tx[tx["transcript_id"].str.startswith(transcript_id + ".")]
+    if len(tx) != 1:
+        raise ValueError(f"{transcript_id} ({gene}) not found once in the GTF")
+    tx = tx.assign(tss=[locus.tss_1based(s, e, st) for s, e, st in zip(tx["start"], tx["end"], tx["strand"])])
+    return tx[["gene_name", "transcript_id", "chrom", "strand", "start", "end", "tss"]].reset_index(drop=True)
