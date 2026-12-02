@@ -74,7 +74,7 @@ scripts also run directly: `CONDA_BASE=~/miniforge3 bash slurm/10_fig1.slurm`.
 # once, on a login node
 cd $VSC_DATA && git clone https://github.com/<user>/melanoma-intermediate-grammar.git
 cd melanoma-intermediate-grammar
-bash scripts/vsc_setup.sh 2>&1 | tee logs/vsc_setup.txt   # Miniforge, env, kernel, tests, cluster report
+nohup bash scripts/vsc_setup.sh > logs/vsc_setup.txt 2>&1 &   # Miniforge, env, kernel, tests, cluster report; tail -f logs/vsc_setup.txt
 # then put CLUSTER / CPU_PARTITION / GPU_PARTITION from that report into config/vsc.env
 ```
 
