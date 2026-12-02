@@ -211,5 +211,7 @@ are the reported results. Figure 2 and Figure 3 have not completed a run anywher
   ~/rig_backup_de28227 before the rig checkout was fast-forwarded to origin/main.
 - Pending: "Restart kernel and run all" on VSC JupyterLab (Open OnDemand, kernel melgrammar),
   after `conda install -n melgrammar -c conda-forge "ipython<9"` there.
+- VSC (user, 2 Dec): unset the repo-local user.email, pulled, installed ipython<9, ran
+  "Restart kernel and run all" in JupyterLab: reported done. Output not seen here.
 - config.yaml: comment on peak_width corrected (midpoint-, not summit-centred); no value changed.
 
