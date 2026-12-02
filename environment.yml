@@ -36,6 +36,7 @@ dependencies:
   # notebook
   - jupyterlab
   - ipykernel
+  - ipython<9                   # matplotlib <3.9 (pinned by pyGenomeTracks 3.9) cannot run in an IPython 9 kernel
   - nbstripout
   - pip
   - pip:

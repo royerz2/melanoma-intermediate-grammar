@@ -33,8 +33,7 @@ locus.assert_linc00518(C["start"], C["end"])        # 10.40 Mb < locus < 10.46 M
 locus.assert_linc00518(C["plot_start"], C["plot_end"])
 LOC = locus.linc00518()
 
-MEL_CONTROLS = ["TYR", "MLANA", "PMEL"]              # SOX10-dependent: expected to close (+ MITF-M)
-MES_CONTROLS = ["AXL", "SERPINE1"]                   # expected not to close, or to open
+MEL_CONTROLS, MES_CONTROLS = figure.MEL_CONTROLS, figure.MES_CONTROLS   # shared with the notebook
 RNA_GENES = ["LINC00518", "SOX10", "MITF", "TYR", "MLANA", "PMEL", "AXL", "SERPINE1"]
 
 

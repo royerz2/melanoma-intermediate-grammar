@@ -14,6 +14,10 @@ import pandas as pd  # noqa: E402
 from ..fig1.figure import STATE_COLOURS, STATE_SHORT, save  # noqa: E402
 
 TIMES = [0, 24, 48, 72]
+# Promoter controls for the knockdown. MEL: SOX10-dependent melanocytic genes, expected to
+# close (MITF-M is added from config.yaml `controls`). MES: expected not to close, or to open.
+MEL_CONTROLS = ["TYR", "MLANA", "PMEL"]
+MES_CONTROLS = ["AXL", "SERPINE1"]
 
 
 def quant_figure(long: pd.DataFrame, fc: pd.DataFrame, gw_q: pd.DataFrame, locus_regions: list[str],
