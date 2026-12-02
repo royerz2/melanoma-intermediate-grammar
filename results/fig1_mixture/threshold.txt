@@ -1,0 +1,2 @@
+0.618014
+# 0.99 quantile of residuals pooled over the 6 held-out pure lines (log2 + QN, all lines). Written before intermediate residuals were computed; see run_info.txt events.

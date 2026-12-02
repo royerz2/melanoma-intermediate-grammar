@@ -1,0 +1,160 @@
+=== bigWig signal files
+MM001_BL.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,483,063 mean_over_covered=0.0276 max=30.00
+  LINC00518 mean=0.38771997783827084 max=4.824649810791016
+MM011_BL.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,483,063 mean_over_covered=0.0276 max=67.00
+  LINC00518 mean=0.6038381684749466 max=7.408720016479492
+MM031_BL.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,483,063 mean_over_covered=0.0276 max=20.00
+  LINC00518 mean=0.10306251693210011 max=0.9062849879264832
+MM057_BL.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,483,063 mean_over_covered=0.0276 max=25.00
+  LINC00518 mean=0.4175131546684248 max=4.896090030670166
+MM074_BL.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,466,123 mean_over_covered=0.0277 max=50.00
+  LINC00518 mean=0.2921003860144778 max=2.4413199424743652
+MM087_BL.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,483,063 mean_over_covered=0.0276 max=22.00
+  LINC00518 mean=0.23273847967053424 max=2.142780065536499
+MM029_BL.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,466,123 mean_over_covered=0.0311 max=25.00
+  LINC00518 mean=0.06987459257416893 max=1.3165899515151978
+MM047_BL.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,466,123 mean_over_covered=0.0302 max=44.00
+  LINC00518 mean=0.13012052005221192 max=1.1959600448608398
+MM099_BL.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,483,063 mean_over_covered=0.0318 max=123.00
+  LINC00518 mean=0.2783043191105815 max=1.59853994846344
+MM057_SOX10_KD_0h.RIP_norm.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,466,123 mean_over_covered=0.0415 max=117.00
+  LINC00518 mean=0.7315373955106707 max=9.199999809265137
+MM057_SOX10_KD_24h.RIP_norm.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,466,123 mean_over_covered=0.1446 max=184.00
+  LINC00518 mean=0.6484598997280758 max=4.510000228881836
+MM057_SOX10_KD_48h.RIP_norm.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,466,123 mean_over_covered=0.1130 max=273.00
+  LINC00518 mean=0.5758528288380037 max=6.360000133514404
+MM057_SOX10_KD_72h.RIP_norm.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,466,123 mean_over_covered=0.0998 max=187.00
+  LINC00518 mean=0.4131754802997655 max=3.7799999713897705
+MM087_SOX10_KD_0h.RIP_norm.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,466,123 mean_over_covered=0.0459 max=156.00
+  LINC00518 mean=1.0082040649995339 max=9.300000190734863
+MM087_SOX10_KD_24h.RIP_norm.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,466,123 mean_over_covered=0.1064 max=184.00
+  LINC00518 mean=0.6414724012583661 max=8.15999984741211
+MM087_SOX10_KD_48h.RIP_norm.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,466,123 mean_over_covered=0.1483 max=259.00
+  LINC00518 mean=0.6359363905463818 max=5.880000114440918
+MM087_SOX10_KD_72h.RIP_norm.bw
+  n_chroms=196 first5=['chr1', 'chr2', 'chr3', 'chr4', 'chr5']
+  chr6=yes len=170805979 hg38_len=170805979 match=True
+  covered_bases=3,110,466,123 mean_over_covered=0.0947 max=286.00
+  LINC00518 mean=0.45718792193851276 max=4.289999961853027
+
+=== peak files (.filt.bed)
+MM001_BL_peaks.filt.bed: ncol=3 n=155,438 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 270, 736, 2244]
+  first: chr1	1000069	1000932
+MM011_BL_peaks.filt.bed: ncol=3 n=155,500 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 252, 642, 1708]
+  first: chr1	100000124	100000377
+MM031_BL_peaks.filt.bed: ncol=3 n=181,598 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 225, 625, 2079]
+  first: chr1	10001010	10001425
+MM057_BL_peaks.filt.bed: ncol=3 n=151,801 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 287, 659, 1705]
+  first: chr1	10001015	10001523
+MM074_BL_peaks.filt.bed: ncol=3 n=165,238 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 296, 732, 2150]
+  first: chr1	10001004	10001472
+MM087_BL_peaks.filt.bed: ncol=3 n=178,757 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 236, 688, 2197]
+  first: chr1	1000020	1000924
+MM029_BL_peaks.filt.bed: ncol=3 n=121,114 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 275, 730, 2263]
+  first: chr1	100009501	100009799
+MM047_BL_peaks.filt.bed: ncol=3 n=131,729 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 277, 739, 2181]
+  first: chr1	100009570	100009795
+MM099_BL_peaks.filt.bed: ncol=3 n=148,035 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 269, 794, 2195]
+  first: chr1	100009480	100009814
+MM057_SOX10_KD_0h_peaks.filt.bed: ncol=3 n=191,243 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 295, 698, 1950]
+  first: chr1	10000951	10001433
+MM057_SOX10_KD_24h_peaks.filt.bed: ncol=3 n=195,226 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 203, 570, 1811]
+  first: chr1	100006228	100006476
+MM057_SOX10_KD_48h_peaks.filt.bed: ncol=3 n=139,963 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 230, 624, 2072]
+  first: chr1	100036840	100037041
+MM057_SOX10_KD_72h_peaks.filt.bed: ncol=3 n=168,123 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 230, 626, 2234]
+  first: chr1	1000075	1000357
+MM087_SOX10_KD_0h_peaks.filt.bed: ncol=3 n=164,428 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 283, 737, 2156]
+  first: chr1	10001053	10001435
+MM087_SOX10_KD_24h_peaks.filt.bed: ncol=3 n=187,293 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 214, 655, 3024]
+  first: chr1	100004794	100004952
+MM087_SOX10_KD_48h_peaks.filt.bed: ncol=3 n=174,519 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 202, 602, 2324]
+  first: chr1	1000011	1000555
+MM087_SOX10_KD_72h_peaks.filt.bed: ncol=3 n=170,993 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 210, 614, 2174]
+  first: chr1	100002698	100002893
+
+=== peak files (.bb -> bigBedToBed)
+MM001_BL_peaks.bed: ncol=3 n=155,438 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 270, 736, 2244]
+  first: chr1	16132	16333
+MM011_BL_peaks.bed: ncol=3 n=155,500 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 252, 642, 1708]
+  first: chr1	10453	10614
+MM031_BL_peaks.bed: ncol=3 n=181,598 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 225, 625, 2079]
+  first: chr1	191238	191581
+MM057_BL_peaks.bed: ncol=3 n=151,801 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 287, 659, 1705]
+  first: chr1	190812	190961
+MM074_BL_peaks.bed: ncol=3 n=165,238 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 296, 732, 2150]
+  first: chr1	191299	191561
+MM087_BL_peaks.bed: ncol=3 n=178,757 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 236, 688, 2197]
+  first: chr1	10515	10669
+MM029_BL_peaks.bed: ncol=3 n=121,114 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 275, 730, 2263]
+  first: chr1	16143	16292
+MM047_BL_peaks.bed: ncol=3 n=131,729 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 277, 739, 2181]
+  first: chr1	127700	127879
+MM099_BL_peaks.bed: ncol=3 n=148,035 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 269, 794, 2195]
+  first: chr1	29237	29398
+MM057_SOX10_KD_0h_peaks.bed: ncol=3 n=191,243 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 295, 698, 1950]
+  first: chr1	16132	16281
+MM057_SOX10_KD_24h_peaks.bed: ncol=3 n=195,226 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 203, 570, 1811]
+  first: chr1	181262	181585
+MM057_SOX10_KD_48h_peaks.bed: ncol=3 n=139,963 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 230, 624, 2072]
+  first: chr1	191334	191615
+MM057_SOX10_KD_72h_peaks.bed: ncol=3 n=168,123 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 230, 626, 2234]
+  first: chr1	181287	181541
+MM087_SOX10_KD_0h_peaks.bed: ncol=3 n=164,428 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 283, 737, 2156]
+  first: chr1	10429	10691
+MM087_SOX10_KD_24h_peaks.bed: ncol=3 n=187,293 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 214, 655, 3024]
+  first: chr1	10487	10679
+MM087_SOX10_KD_48h_peaks.bed: ncol=3 n=174,519 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 202, 602, 2324]
+  first: chr1	10439	10641
+MM087_SOX10_KD_72h_peaks.bed: ncol=3 n=170,993 chroms=23 width[min,5%,50%,95%,max]=[149, 149, 210, 614, 2174]
+  first: chr1	10454	10661
+
+=== build check: all 17 bigWigs have hg38 chr6 = 170,805,979

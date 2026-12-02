@@ -1,0 +1,88 @@
+stage: fig3_locus
+command: scripts/run_fig3.py --jobs 5
+host: l33c20n3
+git: b2c0fa8-dirty
+started: '2026-12-02T14:07:41'
+finished: '2026-12-02T14:08:45'
+analysis_params:
+  canonical_chroms:
+  - chr1
+  - chr2
+  - chr3
+  - chr4
+  - chr5
+  - chr6
+  - chr7
+  - chr8
+  - chr9
+  - chr10
+  - chr11
+  - chr12
+  - chr13
+  - chr14
+  - chr15
+  - chr16
+  - chr17
+  - chr18
+  - chr19
+  - chr20
+  - chr21
+  - chr22
+  - chrX
+  peak_width: 500
+  residual_quantile: 0.99
+  region_set_n: 2000
+  region_set_n_sensitivity:
+  - 1000
+  - 5000
+  gc_bins: 10
+  fimo_thresh: 0.0001
+  markov_order: 1
+  bootstrap: 1000
+  seed: 20261201
+  promoter_halfwidth: 500
+  kd_pseudocount: 1.0
+  kd_accessible_quantile: 0.9
+versions:
+  python: 3.11.17
+  numpy: 2.4.6
+  pandas: 2.3.3
+  scipy: 1.17.1
+  statsmodels: 0.15.0
+  matplotlib: 3.8.4
+  pyBigWig: 0.3.25
+  pybedtools: 0.12.1
+  pyfaidx: 0.9.4
+  pygenometracks: '3.9'
+  bedtools: bedtools v2.31.1
+  fimo: 5.5.9
+  samtools: samtools 1.23
+events:
+- '[2026-12-02T14:07:49] GTF check passed'
+- '[2026-12-02T14:08:12] tracks rendered for chr6:10415000-10450000'
+summary:
+  baseline_promoter_state_means:
+    melanocyte_like: 1.298
+    intermediate: 0.966
+    mesenchymal_like: 0.247
+  promoter_fc_72h:
+    MM057: 0.4257745657059337
+    MM087: 0.5519339373729889
+  promoter_percentile_72h_all:
+    MM057: 1.52
+    MM087: 2.4
+  promoter_percentile_72h_accessible:
+    MM057: 15.21
+    MM087: 23.78
+  mel_controls_decrease:
+    TYR: true
+    MLANA: false
+    PMEL: true
+    MITF: true
+  rna_linc00518_log2fc:
+    MM001: -3.171
+    MM011: -0.696
+    MM031: -1.733
+    MM057: -2.87
+    MM074: -0.777
+    MM087: -2.631

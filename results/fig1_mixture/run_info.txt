@@ -1,0 +1,170 @@
+stage: fig1_mixture
+command: scripts/run_fig1.py --jobs 10
+host: l33c20n2
+git: de28227-dirty
+started: '2026-12-02T09:16:41'
+finished: '2026-12-02T09:18:46'
+analysis_params:
+  canonical_chroms:
+  - chr1
+  - chr2
+  - chr3
+  - chr4
+  - chr5
+  - chr6
+  - chr7
+  - chr8
+  - chr9
+  - chr10
+  - chr11
+  - chr12
+  - chr13
+  - chr14
+  - chr15
+  - chr16
+  - chr17
+  - chr18
+  - chr19
+  - chr20
+  - chr21
+  - chr22
+  - chrX
+  peak_width: 500
+  residual_quantile: 0.99
+  region_set_n: 2000
+  region_set_n_sensitivity:
+  - 1000
+  - 5000
+  gc_bins: 10
+  fimo_thresh: 0.0001
+  markov_order: 1
+  bootstrap: 1000
+  seed: 20261201
+  promoter_halfwidth: 500
+  kd_pseudocount: 1.0
+  kd_accessible_quantile: 0.9
+versions:
+  python: 3.11.17
+  numpy: 2.4.6
+  pandas: 2.3.3
+  scipy: 1.17.1
+  statsmodels: 0.15.0
+  matplotlib: 3.8.4
+  pyBigWig: 0.3.25
+  pybedtools: 0.12.1
+  pyfaidx: 0.9.4
+  pygenometracks: '3.9'
+  bedtools: bedtools v2.31.1
+  fimo: 5.5.9
+  samtools: samtools 1.23
+events:
+- '[2026-12-02T09:16:51] MM001: 155,438 peaks -> 154,528 windows after filters (dropped {''noncanonical'':
+  0, ''out_of_bounds'': 0, ''blacklist'': 910})'
+- '[2026-12-02T09:16:59] MM011: 155,500 peaks -> 154,608 windows after filters (dropped {''noncanonical'':
+  0, ''out_of_bounds'': 0, ''blacklist'': 892})'
+- '[2026-12-02T09:17:08] MM031: 181,598 peaks -> 180,484 windows after filters (dropped {''noncanonical'':
+  0, ''out_of_bounds'': 0, ''blacklist'': 1114})'
+- '[2026-12-02T09:17:15] MM057: 151,801 peaks -> 150,988 windows after filters (dropped {''noncanonical'':
+  0, ''out_of_bounds'': 0, ''blacklist'': 813})'
+- '[2026-12-02T09:17:23] MM074: 165,238 peaks -> 164,313 windows after filters (dropped {''noncanonical'':
+  0, ''out_of_bounds'': 0, ''blacklist'': 925})'
+- '[2026-12-02T09:17:32] MM087: 178,757 peaks -> 177,500 windows after filters (dropped {''noncanonical'':
+  0, ''out_of_bounds'': 0, ''blacklist'': 1257})'
+- '[2026-12-02T09:17:40] MM029: 121,114 peaks -> 120,479 windows after filters (dropped {''noncanonical'':
+  0, ''out_of_bounds'': 0, ''blacklist'': 635})'
+- '[2026-12-02T09:17:47] MM047: 131,729 peaks -> 131,029 windows after filters (dropped {''noncanonical'':
+  0, ''out_of_bounds'': 0, ''blacklist'': 700})'
+- '[2026-12-02T09:17:54] MM099: 148,035 peaks -> 147,390 windows after filters (dropped {''noncanonical'':
+  0, ''out_of_bounds'': 0, ''blacklist'': 645})'
+- '[2026-12-02T09:17:57] iterative selection: 1,381,319 pooled windows -> 473,151 consensus peaks'
+- '[2026-12-02T09:18:40] [log2_qn/all_lines] threshold t = 0.6180 fixed from held-out pure lines; intermediate
+  residuals not yet computed'
+- '[2026-12-02T09:18:41] [log2_qn/all_lines] intermediate residuals computed'
+- '[2026-12-02T09:18:42] [log2/all_lines] threshold t = 0.6266 fixed from held-out pure lines; intermediate
+  residuals not yet computed'
+- '[2026-12-02T09:18:42] [log2/all_lines] intermediate residuals computed'
+- '[2026-12-02T09:18:43] [log2_qn/no_MM099] threshold t = 0.6034 fixed from held-out pure lines; intermediate
+  residuals not yet computed'
+- '[2026-12-02T09:18:43] [log2_qn/no_MM099] intermediate residuals computed'
+- '[2026-12-02T09:18:43] [log2/no_MM099] threshold t = 0.5025 fixed from held-out pure lines; intermediate
+  residuals not yet computed'
+- '[2026-12-02T09:18:44] [log2/no_MM099] intermediate residuals computed'
+summary:
+  consensus:
+    n_consensus: 473151
+    blacklist_overlaps: 0
+    winner_counts:
+      MM031: 84269
+      MM087: 68335
+      MM099: 60310
+      MM011: 58295
+      MM001: 55941
+      MM057: 46676
+      MM074: 40703
+      MM029: 29590
+      MM047: 29032
+  correlation:
+    rho_within_mel: 0.5289737620157958
+    rho_within_mes: 0.7331289215629017
+    rho_mel_mes: 0.308365535056104
+    mel_coherent: true
+  known_biology_pass: true
+  log2_qn/all_lines:
+    t: 0.6180138764474917
+    a_int_mean: 0.8248397703118848
+    r2_int_mean: 0.779145846842842
+    observed: 642
+    expected_indep: 1.6194329652122
+    other_subsets_median: 4.0
+    other_subsets_max: 627
+    other_subsets_top: MM011+MM057+MM087
+    n_other_subsets: 83
+    pure_only_subsets_max: 19
+    n_pure_only_subsets: 20
+    empirical_p: 0.011904761904761904
+  log2/all_lines:
+    t: 0.6266158084668344
+    a_int_mean: 0.8456947933151898
+    r2_int_mean: 0.7574599235298388
+    observed: 631
+    expected_indep: 1.717067496893486
+    other_subsets_median: 4.0
+    other_subsets_max: 724
+    other_subsets_top: MM011+MM057+MM074
+    n_other_subsets: 83
+    pure_only_subsets_max: 44
+    n_pure_only_subsets: 20
+    empirical_p: 0.023809523809523808
+  log2_qn/no_MM099:
+    t: 0.6033762585958333
+    a_int_mean: 0.8460925756160826
+    r2_int_mean: 0.7748447810786232
+    observed: 688
+    expected_indep: 1.870254290735298
+    other_subsets_median: 0.0
+    other_subsets_max: 658
+    other_subsets_top: MM011+MM057+MM087
+    n_other_subsets: 55
+    pure_only_subsets_max: 0
+    n_pure_only_subsets: 10
+    empirical_p: 0.017857142857142856
+  log2/no_MM099:
+    t: 0.5025020176440621
+    a_int_mean: 0.8656065157727375
+    r2_int_mean: 0.7515721010960882
+    observed: 1336
+    expected_indep: 7.075324107862742
+    other_subsets_median: 7.0
+    other_subsets_max: 1436
+    other_subsets_top: MM011+MM057+MM074
+    n_other_subsets: 55
+    pure_only_subsets_max: 5
+    n_pure_only_subsets: 10
+    empirical_p: 0.03571428571428571
+  int_specific_overlap_pure:
+    MM001: 0.0389
+    MM011: 0.3442
+    MM031: 0.1698
+    MM029: 0.0016
+    MM047: 0.0047
+    MM099: 0.0498

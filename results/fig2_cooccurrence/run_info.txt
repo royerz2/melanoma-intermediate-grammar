@@ -1,0 +1,122 @@
+stage: fig2_cooccurrence
+command: scripts/run_fig2.py --jobs 10
+host: l33c20n2
+git: de28227-dirty
+started: '2026-12-02T09:19:53'
+finished: '2026-12-02T09:25:36'
+analysis_params:
+  canonical_chroms:
+  - chr1
+  - chr2
+  - chr3
+  - chr4
+  - chr5
+  - chr6
+  - chr7
+  - chr8
+  - chr9
+  - chr10
+  - chr11
+  - chr12
+  - chr13
+  - chr14
+  - chr15
+  - chr16
+  - chr17
+  - chr18
+  - chr19
+  - chr20
+  - chr21
+  - chr22
+  - chrX
+  peak_width: 500
+  residual_quantile: 0.99
+  region_set_n: 2000
+  region_set_n_sensitivity:
+  - 1000
+  - 5000
+  gc_bins: 10
+  fimo_thresh: 0.0001
+  markov_order: 1
+  bootstrap: 1000
+  seed: 20261201
+  promoter_halfwidth: 500
+  kd_pseudocount: 1.0
+  kd_accessible_quantile: 0.9
+versions:
+  python: 3.11.17
+  numpy: 2.4.6
+  pandas: 2.3.3
+  scipy: 1.17.1
+  statsmodels: 0.15.0
+  matplotlib: 3.8.4
+  pyBigWig: 0.3.25
+  pybedtools: 0.12.1
+  pyfaidx: 0.9.4
+  pygenometracks: '3.9'
+  bedtools: bedtools v2.31.1
+  fimo: 5.5.9
+  samtools: samtools 1.23
+events:
+- '[2026-12-02T09:20:39] FIMO: 473,151 regions x 45 matrices, p < 0.0001, 10 chunks'
+- '[2026-12-02T09:24:49] FIMO done: 4,253,054 hits'
+- '[2026-12-02T09:25:08] fold all lines: INT n=642 frac MEL=0.113 INT=0.109 MES=0.097 INT-shared=0.113'
+- '[2026-12-02T09:25:11] fold -MM001: INT n=420 frac MEL=0.123 INT=0.083 MES=0.091 INT-shared=0.085'
+- '[2026-12-02T09:25:14] fold -MM011: INT n=1615 frac MEL=0.111 INT=0.115 MES=0.097 INT-shared=0.122'
+- '[2026-12-02T09:25:16] fold -MM031: INT n=745 frac MEL=0.102 INT=0.111 MES=0.092 INT-shared=0.123'
+- '[2026-12-02T09:25:19] fold -MM057: INT n=1430 frac MEL=0.113 INT=0.119 MES=0.101 INT-shared=0.103'
+- '[2026-12-02T09:25:22] fold -MM074: INT n=2000 frac MEL=0.115 INT=0.094 MES=0.096 INT-shared=0.107'
+- '[2026-12-02T09:25:25] fold -MM087: INT n=1309 frac MEL=0.113 INT=0.116 MES=0.094 INT-shared=0.122'
+- '[2026-12-02T09:25:28] fold -MM029: INT n=403 frac MEL=0.112 INT=0.109 MES=0.091 INT-shared=0.115'
+- '[2026-12-02T09:25:31] fold -MM047: INT n=393 frac MEL=0.113 INT=0.104 MES=0.092 INT-shared=0.113'
+- '[2026-12-02T09:25:34] fold -MM099: INT n=703 frac MEL=0.112 INT=0.110 MES=0.098 INT-shared=0.111'
+summary:
+  n_matrices:
+    AP-1: 30
+    CTCF: 3
+    TFAP2: 3
+    RXR: 2
+    MITF/TFE: 2
+    SOXE: 2
+    EGR: 1
+    NFAT: 1
+    TEAD: 1
+  families_missing: []
+  set_sizes:
+    MEL: 2000
+    INT: 642
+    MES: 2000
+    INT-shared: 2000
+  controls:
+    SOXE_MEL>MES: true
+    MITF/TFE_MEL>MES: true
+    AP-1_MES>MEL: true
+    TEAD_MES>MEL: true
+    CTCF_max/min: 1.5545571428571427
+    CTCF_within_1.5x: false
+  h3_int_gt_both_every_fold: false
+  main_cooccurrence:
+    MEL:
+      n: 2000
+      frac: 0.1125
+      lo: 0.0985
+      hi: 0.1265
+      bg_frac: 0.06
+    INT:
+      n: 642
+      frac: 0.109
+      lo: 0.0841
+      hi: 0.1308
+      bg_frac: 0.0865
+    MES:
+      n: 2000
+      frac: 0.0965
+      lo: 0.084
+      hi: 0.11
+      bg_frac: 0.067
+    INT-shared:
+      n: 2000
+      frac: 0.113
+      lo: 0.1
+      hi: 0.127
+      bg_frac: 0.073
