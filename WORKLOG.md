@@ -78,3 +78,16 @@ before this run and were not changed after it. Key numbers (to be confirmed by t
 
 User decision: run Briefs 2-5 on the VSC rather than the rig. Code pushed; the VSC runs
 are the reported results. Figure 2 and Figure 3 have not completed a run anywhere yet.
+
+## 2026-12-01/02 — VSC setup (tier2-p-login-1, user vsc39629)
+
+- First attempt: commands pasted line by line without the setup step; Miniforge and the
+  env did not exist, every command failed, nothing was submitted. Added
+  `scripts/vsc_setup.sh` (set -e, idempotent).
+- `vsc_setup.sh` run 1: Miniforge installed in `$VSC_DATA/miniforge3`; env creation failed
+  with `mamba: command not found` (conda.sh only puts conda on PATH). Fixed (390afc9).
+- Run 2: mamba solved the env (402 packages, 519 MB) then failed in the transaction with
+  `St12system_error: Resource temporarily unavailable` (login-node per-user thread cap);
+  SSH session was dropped. Switched to conda (libmamba solver) with
+  `CONDA_FETCH_THREADS=2`; script now rebuilds an env that does not import; run with nohup
+  (de0aec3).
