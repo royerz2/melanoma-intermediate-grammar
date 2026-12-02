@@ -191,3 +191,25 @@ are the reported results. Figure 2 and Figure 3 have not completed a run anywher
 - 7da9e1e carries author email "<your GitHub email>" (repo-local git config on the VSC);
   fixing it needs a force-push, left to the user.
 
+## 2026-12-02 — submission notebook (rig, 4a862b6)
+
+- notebooks/melanoma_intermediate_grammar.ipynb: 49 cells (22 code, each <= 30 lines and
+  after a markdown cell). Redraws Figures 1-3 from committed tables via the from_tables()
+  functions; tracks, Spearman clustermap and distance plot shown from committed PNGs
+  (they need data/). Citations checked on PubMed (Atak 2021, Mauduit 2021, SCENIC+ 2023,
+  CREsted 2026) plus Wouters 2020, Gambi 2022, Corces 2018.
+- First execution failed in the import cell: matplotlib 3.8.4 calls
+  IPython.core.pylabtools.backend2gui, removed in IPython 9. matplotlib cannot be upgraded
+  (pyGenomeTracks 3.9 requires matplotlib < 3.9), so environment.yml pins ipython<9; rig env
+  downgraded 9.19.1 -> 8.37.0 (+ decorator 5.3.2, pickleshare 0.7.5), lock file updated to
+  match the rig env exactly. The VSC env needs the same downgrade.
+- Second issue: report.show() relied on IPython's figure formatter, which is not registered
+  under the Agg backend; figures now go through PNG bytes.
+- Rig: `jupyter nbconvert --execute --inplace` on a clean checkout of 4a862b6: 4.0 s,
+  0 errors, 6 images; header prints commit 4a862b6, matplotlib 3.8.4, pygenometracks 3.9,
+  fimo 5.5.9. pytest 11 passed. Rig results from the de28227 runs backed up to
+  ~/rig_backup_de28227 before the rig checkout was fast-forwarded to origin/main.
+- Pending: "Restart kernel and run all" on VSC JupyterLab (Open OnDemand, kernel melgrammar),
+  after `conda install -n melgrammar -c conda-forge "ipython<9"` there.
+- config.yaml: comment on peak_width corrected (midpoint-, not summit-centred); no value changed.
+
