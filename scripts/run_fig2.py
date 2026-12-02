@@ -145,13 +145,17 @@ def main() -> int:
     int_mask = qn.index.isin(int_bed["peak_id"])
     lines = fold_lines(None, cfg)
     sets, bgs = build_sets(qn, lines, int_mask, gc, edges, N, seed)
+    by_id = bed.set_index("peak_id")[["chrom", "start", "end"]]
+
+    def write_regions(ids: pd.Index, path) -> None:
+        # backgrounds may repeat a peak (sampling with replacement in sparse GC bins)
+        b = by_id.loc[ids]
+        b.index.name = "peak_id"
+        b.reset_index()[["chrom", "start", "end", "peak_id"]].to_csv(path, sep="\t", header=False, index=False)
+
     for s in regions.SETS:
-        bed.set_index("peak_id").loc[sets[s], ["chrom", "start", "end"]].reset_index() \
-            [["chrom", "start", "end", "peak_id"]].to_csv(outdir / "region_sets" / f"{s}.bed", sep="\t",
-                                                           header=False, index=False)
-        bed.set_index("peak_id").loc[bgs[s], ["chrom", "start", "end"]].reset_index() \
-            [["chrom", "start", "end", "peak_id"]].to_csv(outdir / "region_sets" / f"{s}_bg.bed", sep="\t",
-                                                           header=False, index=False)
+        write_regions(sets[s], outdir / "region_sets" / f"{s}.bed")
+        write_regions(bgs[s], outdir / "region_sets" / f"{s}_bg.bed")
         print(f"set {s:10s} n={len(sets[s]):5d}  GC median {gc[sets[s]].median():.3f}  "
               f"bg n={len(bgs[s])} GC median {gc[bgs[s]].median():.3f}")
     if len(sets["INT"]) < N:

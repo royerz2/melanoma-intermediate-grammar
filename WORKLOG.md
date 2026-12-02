@@ -135,3 +135,27 @@ are the reported results. Figure 2 and Figure 3 have not completed a run anywher
   brief said 14-16h.) Outbound HTTPS from the login node: hub.txt HTTP 200.
 - Quota: $VSC_DATA 22.5 of 76.8 GB used; $VSC_HOME 2.2 of 3.1 GB.
 - config/vsc.env: CLUSTER=wice, CPU_PARTITION=batch, GPU_PARTITION=gpu_a100.
+
+## 2026-12-02 — rig test run of Brief 4 (Figure 2)
+
+- Run 1 crashed after FIMO writing background BEDs (`KeyError: ['peak_id']`: the background
+  index has no name). Fixed; run 2 used the cached scan.
+- JASPAR: every family has >= 1 matrix (SOXE 2, MITF/TFE 2, AP-1 30, NFAT 1, RXR 2, EGR 1,
+  TFAP2 3, TEAD 1, CTCF 3; 45 total).
+- FIMO 473,151 regions x 45 matrices in 2 min 43 s on 16 chunks: 4,253,054 hits; 438,674
+  regions with >= 1 hit. Genome-wide family rates: AP-1 0.479, CTCF 0.447, TFAP2 0.375.
+- Sets: MEL/MES/INT-shared n = 2000; INT n = 642 (all of Figure 1's set). GC medians set vs
+  bg: 0.496/0.496, 0.439/0.438, 0.522/0.522, 0.470/0.470.
+- Positive controls pass: SOXE 0.098 MEL vs 0.044 MES; MITF/TFE 0.175 vs 0.068; AP-1 0.834
+  MES vs 0.407 MEL; TEAD 0.239 vs 0.156. CTCF max/min across sets 1.55 (criterion ~1.5:
+  marginal fail; INT 0.327 vs MES 0.508).
+- MEL-motif AND AP-1: MEL 0.112 [0.098, 0.126] (bg 0.060), INT 0.109 [0.084, 0.131] (bg 0.086,
+  q = 0.14), MES 0.096 (bg 0.067), INT-shared 0.113 (bg 0.073). INT vs MEL OR 0.97 p = 0.89;
+  INT vs MES OR 1.15 p = 0.36. N sensitivity (1000/2000/5000): INT 0.109 throughout; MEL
+  0.127/0.112/0.109; MES 0.093/0.096/0.092.
+- Leave-one-line-out: INT > MEL and INT > MES in 5 of 10 folds; fails in all lines, -MM001,
+  -MM074, -MM029, -MM047. INT set size per fold 393-2000 (-MM011: 1,615; -MM074: 2,000 cap).
+  H3 criterion: False.
+- INT set vs its background (log2, BH q): AP-1 +0.53 (***), MITF/TFE -0.71 (*), RXR -0.62
+  (***), SOXE +0.33 (n.s.), NFAT +0.16 (n.s.), EGR +0.29 (n.s.).
+- Distance nearest MEL-motif to AP-1 hit: medians MEL 92 bp (n = 225), INT 98 (70), MES 86 (193).
