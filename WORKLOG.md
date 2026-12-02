@@ -159,3 +159,14 @@ are the reported results. Figure 2 and Figure 3 have not completed a run anywher
 - INT set vs its background (log2, BH q): AP-1 +0.53 (***), MITF/TFE -0.71 (*), RXR -0.62
   (***), SOXE +0.33 (n.s.), NFAT +0.16 (n.s.), EGR +0.29 (n.s.).
 - Distance nearest MEL-motif to AP-1 hit: medians MEL 92 bp (n = 225), INT 98 (70), MES 86 (193).
+
+## 2026-12-02 — VSC production run 1 (wice, de28227)
+
+- Jobs: 63045137 10_fig1 COMPLETED 00:02:30 (MaxRSS 2.28 GB); 63045138 20_fig2 COMPLETED
+  00:05:58 (1.21 GB); 63045139 30_fig3 OUT_OF_MEMORY after 00:01:15 (4.44 GB in an 8 GB
+  job): run_fig3.py hard-coded 8 concurrent bigWigAverageOverBed processes in a 2-CPU job.
+- Fix: `--jobs` from SLURM_CPUS_PER_TASK; 30_fig3.slurm now 4 CPUs, 16 GB. rig check with
+  --jobs 4: exit 0, 47 s, largest process 2.09 GB.
+- A local VSC commit (faad5c7, not pushed) had author email "<your GitHub email>" (a
+  placeholder from the instructions) and partial Figure 3 output; to be redone after the
+  Figure 3 re-run.

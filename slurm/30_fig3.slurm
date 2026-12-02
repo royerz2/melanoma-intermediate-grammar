@@ -5,8 +5,8 @@
 #SBATCH --account=lp_edu_comparativegenomics
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=2
-#SBATCH --mem=8G
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
 #SBATCH --time=00:30:00
 #SBATCH --output=logs/%x_%j.out
 set -euo pipefail
@@ -16,6 +16,6 @@ conda activate melgrammar
 cd "${SLURM_SUBMIT_DIR:-$(git rev-parse --show-toplevel)}"
 echo "host=$(hostname) start=$(date -Is) git=$(git rev-parse --short HEAD) job=${SLURM_JOB_ID:-none}"
 
-python scripts/run_fig3.py
+python scripts/run_fig3.py --jobs "${SLURM_CPUS_PER_TASK:-4}"
 
 echo "end=$(date -Is)"

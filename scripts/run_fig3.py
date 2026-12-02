@@ -10,11 +10,12 @@
     genome-wide distribution over consensus peaks and control promoters.
  3. Optional: GSE134432 bulk RNA-seq, NTC vs SOX10-KD at 72 h (if downloaded with --only extra).
 
-Usage: python scripts/run_fig3.py
+Usage: python scripts/run_fig3.py [--jobs 4]
 """
 
 from __future__ import annotations
 
+import argparse
 import sys
 
 import numpy as np
@@ -90,6 +91,12 @@ def control_promoters(A) -> pd.DataFrame:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    # Each bigWigAverageOverBed process holds the 473k-region BED and per-chromosome data
+    # (~0.5 GB); run no more of them at once than the job has CPUs (VSC job 63045139 was
+    # killed for memory with 8 concurrent processes in an 8 GB, 2-CPU job).
+    ap.add_argument("--jobs", type=int, default=4)
+    args = ap.parse_args()
     run = provenance.start(STAGE)
     A = paths.config()["analysis"]
     outdir = paths.results_dir(STAGE)
@@ -156,7 +163,7 @@ def main() -> int:
     ctrl = control_promoters(A)
     allreg = pd.concat([loc_reg, ctrl, bed.assign(name=bed["peak_id"])[["chrom", "start", "end", "name"]]],
                        ignore_index=True).drop_duplicates("name")
-    kd_raw = signal.signal_matrix(dict(zip(kd["sample_id"], kd["signal_path"])), allreg, jobs=8)
+    kd_raw = signal.signal_matrix(dict(zip(kd["sample_id"], kd["signal_path"])), allreg, jobs=args.jobs)
     fc = quant.fold_change(kd_raw, kd, A["kd_pseudocount"])
     assert fc.shape[1] == 8 and np.allclose(fc.filter(like="_0h"), 1.0)
     named = list(loc_reg["name"]) + list(ctrl["name"])
