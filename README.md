@@ -85,7 +85,8 @@ speed); otherwise `scripts/submit.sh slurm/00_download.slurm`.
 
 Jobs: `scripts/submit.sh slurm/10_fig1.slurm`. The account (`lp_edu_comparativegenomics`),
 cluster and partition come from `config/vsc.env`. The course reservation exists only on
-8 Dec 2026, 14-16h: submit with `RESERVE=1 scripts/submit.sh ...` in that window only.
+8 Dec 2026 (CPU 13:00-17:00, GPU 13:30-16:30 on wice): submit with
+`RESERVE=1 scripts/submit.sh ...` in that window only.
 
 ## Known limitations
 

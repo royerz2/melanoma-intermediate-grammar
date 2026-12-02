@@ -62,7 +62,9 @@ what the project is; this file says how to work in it without breaking its guara
 - **rig** (`ssh roy@100.102.243.69`, needs Tailscale): quick tests and the analyses
   themselves (16 cores, 30 GB). Env in `~/miniforge3`, repo in
   `~/melanoma-intermediate-grammar`. `/mnt/nvme` is NTFS: do not put conda or the repo there.
-- **VSC**: account `lp_edu_comparativegenomics`; cluster/partition in `config/vsc.env`
-  (from `scripts/vsc_check.sh`); submit with `scripts/submit.sh`. Course reservation
-  `course_I0U29a_4` / `_gpu` only on 8 Dec 2026, 14-16h (`RESERVE=1`). Install conda
-  and envs under `$VSC_DATA`.
+- **VSC** (production runs; the user submits): account `lp_edu_comparativegenomics`,
+  cluster `wice`, CPU partition `batch`, GPU partition `gpu_a100` (`config/vsc.env`, from
+  `scripts/vsc_check.sh`); submit with `scripts/submit.sh`. Course reservations
+  `course_I0U29a_4` (CPU, 8 Dec 2026 13:00-17:00) and `course_I0U29a_4_gpu` (13:30-16:30)
+  via `RESERVE=1`. Conda in `$VSC_DATA/miniforge3`; build envs with `scripts/vsc_setup.sh`
+  (login nodes cap threads: mamba fails there, conda with 2 fetch threads works).

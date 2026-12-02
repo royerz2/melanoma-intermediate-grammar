@@ -124,3 +124,14 @@ are the reported results. Figure 2 and Figure 3 have not completed a run anywher
     -0.70 to -3.17 across all 6 lines.
 - Figure fixes: Figure 1 panel C y-limit clipped the INT triple; panel B label overlapped the
   legend. KD track height increased.
+
+## 2026-12-02 — VSC setup complete (tier2-p-login-2, de0aec3)
+
+- `vsc_setup.sh` with conda + 2 fetch threads succeeded: smoke test `ok`, FIMO 5.5.9,
+  pyGenomeTracks 3.9, pytest 11 passed.
+- `vsc_check.sh`: account lp_edu_comparativegenomics on wice and mindwell. course_I0U29a_4
+  on wice only: 2026-12-08 13:00-17:00, nodes l33c20n[2,4],l33c22n1 (216 cores), partition
+  batch. course_I0U29a_4_gpu on wice: 13:30-16:30, node k28g27, partition gpu_a100. (The
+  brief said 14-16h.) Outbound HTTPS from the login node: hub.txt HTTP 200.
+- Quota: $VSC_DATA 22.5 of 76.8 GB used; $VSC_HOME 2.2 of 3.1 GB.
+- config/vsc.env: CLUSTER=wice, CPU_PARTITION=batch, GPU_PARTITION=gpu_a100.
