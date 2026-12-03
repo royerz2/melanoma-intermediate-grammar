@@ -1,0 +1,104 @@
+stage: stage4_crested
+command: scripts/inspect_gse210745.py
+host: minderbroedersserver
+git: 1ffb5d4
+started: '2026-12-03T13:55:29'
+finished: '2026-12-03T13:55:36'
+analysis_params:
+  canonical_chroms:
+  - chr1
+  - chr2
+  - chr3
+  - chr4
+  - chr5
+  - chr6
+  - chr7
+  - chr8
+  - chr9
+  - chr10
+  - chr11
+  - chr12
+  - chr13
+  - chr14
+  - chr15
+  - chr16
+  - chr17
+  - chr18
+  - chr19
+  - chr20
+  - chr21
+  - chr22
+  - chrX
+  peak_width: 500
+  residual_quantile: 0.99
+  region_set_n: 2000
+  region_set_n_sensitivity:
+  - 1000
+  - 5000
+  gc_bins: 10
+  fimo_thresh: 0.0001
+  markov_order: 1
+  bootstrap: 1000
+  seed: 20261201
+  promoter_halfwidth: 500
+  kd_pseudocount: 1.0
+  kd_accessible_quantile: 0.9
+versions:
+  python: 3.11.17
+  numpy: 2.4.6
+  pandas: 2.3.3
+  scipy: 1.17.1
+  statsmodels: 0.15.0
+  matplotlib: 3.8.4
+  pyBigWig: 0.3.25
+  pybedtools: 0.12.1
+  pyfaidx: 0.9.3
+  pygenometracks: '3.9'
+  bedtools: bedtools v2.31.1
+  fimo: 5.5.9
+  samtools: samtools 1.23
+events:
+- '[2026-12-03T13:55:29] metadata: 936 units, 9 lines, max states per line = 1'
+- '[2026-12-03T13:55:31] accessibility: 936 units x 288,643 regions; expression: 936 units x 17,085 genes;
+  same IDs as metadata in the same order: True'
+- '[2026-12-03T13:55:31] accessibility values (5,000 regions): 67.7% of non-zero values are not integers;
+  all are multiples of 0.2: True'
+- '[2026-12-03T13:55:36] fragment_counts: 5,509 barcodes x 360,300 regions; suffix groups {''MMlines_7'':
+  3531, ''MMlines_4'': 1978}; a line label in the column name: False'
+- '[2026-12-03T13:55:36] regions in both the accessibility and the count matrix: 288,643'
+summary:
+  units_per_line:
+    MM001: 148
+    MM011: 106
+    MM029: 44
+    MM031: 64
+    MM047: 100
+    MM057: 94
+    MM074: 152
+    MM087: 112
+    MM099: 116
+  state_per_line:
+    MM001: MEL
+    MM011: MEL
+    MM029: MES
+    MM031: MEL
+    MM047: MES
+    MM057: INT
+    MM074: INT
+    MM087: INT
+    MM099: MES
+  n_units: 936
+  max_states_per_line: 1
+  matrices_share_unit_ids: true
+  accessibility_nonint_fraction: 0.6765
+  accessibility_steps_of_0.2: true
+  count_matrix_barcodes: 5509
+  count_matrix_groups:
+    MMlines_7: 3531
+    MMlines_4: 1978
+  regions_accessibility: 288643
+  regions_count_matrix: 360300
+  regions_shared: 288643
+  lines_absent_from_metadata:
+  - MM050
+  - MM116

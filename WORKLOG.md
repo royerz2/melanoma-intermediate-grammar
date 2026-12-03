@@ -236,3 +236,25 @@ Read the notebook as an examiner would. Changes, no numbers changed:
 - Notebook header ignores changes under notebooks/ when marking -dirty (provenance.git_hash
   `ignore`); scripts unchanged.
 - Rig: executed in place on a clean checkout of 60aa1c3: 0 errors, 6 images, pytest 11 passed.
+
+## 2026-12-03 — Stage 4 step 0: GSE210745 inspection (rig, 1ffb5d4)
+
+- Brief 7 step 0 moved before the oral at the user's request; no modelling.
+- `python scripts/download.py --only extra`: 4 GSE210745 processed files downloaded,
+  sha256 recorded (manifest 62 rows); GSE134432 file verified. Fragments not downloaded.
+- `python scripts/inspect_gse210745.py` (7 s): cell metadata = 936 units over 9 lines (MM001
+  148, MM011 106, MM029 44, MM031 64, MM047 100, MM057 94, MM074 152, MM087 112, MM099 116),
+  one state per line (same labels as the hub). Accessibility 936 x 288,643 regions and
+  expression 936 x 17,085 genes share the 936 IDs. Accessibility values all multiples of 0.2
+  (67.7 % of non-zero values non-integer). Count matrix 5,509 barcodes x 360,300 regions in two
+  groups (MMlines_7 3,531; MMlines_4 1,978), no line in any barcode name; all 288,643
+  accessibility regions are in it. MM050, MM116 absent from the metadata.
+- SCENIC+ methods (PMC10482700): the 936 are pseudo-multiome metacells (cells sampled per
+  annotation label, RNA and imputed ATAC averaged); scATAC cells were assigned to lines with
+  demuxlet on BAMs, and that assignment is not on GEO. MM050/MM116 states: not in the
+  SCENIC+ or Atak 2021 main text (supplementary tables not checked).
+- Verdict: per-cell line labels are not public. Recommended next: ask the authors for the
+  scATAC demuxlet barcode -> line table. Inferring lines from accessibility is circular for
+  this question. Report: results/stage4_crested/summary.md. Stopped as the brief asks.
+- Notebook Section 8 updated with this outcome and the SCENIC+ "intermediate sub-state of
+  MEL" statement.
