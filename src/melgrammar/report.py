@@ -21,7 +21,8 @@ H1_VARIANTS = ["log2_qn/all_lines", "log2/all_lines", "log2_qn/no_MM099", "log2/
 
 def header() -> None:
     """Commit hash and the key package versions, printed at the top of the notebook."""
-    print(f"repository: {paths.ROOT.name}   commit: {provenance.git_hash()}")
+    commit = provenance.git_hash(ignore=("notebooks",))   # running the notebook edits the notebook
+    print(f"repository: {paths.ROOT.name}   commit: {commit}")
     for k, v in provenance.versions().items():
         print(f"  {k:15s} {v}")
 

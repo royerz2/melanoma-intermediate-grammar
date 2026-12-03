@@ -25,11 +25,17 @@ _TOOLS = {"bedtools": ["bedtools", "--version"], "fimo": ["fimo", "--version"],
           "samtools": ["samtools", "--version"]}
 
 
-def git_hash() -> str:
+def git_hash(ignore: tuple[str, ...] = ()) -> str:
+    """Short commit hash, with -dirty if tracked files differ from it.
+
+    `ignore`: paths whose changes do not count as dirty (the notebook passes its own folder,
+    because executing it rewrites the tracked .ipynb without changing the code it ran).
+    """
     try:
         h = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=paths.ROOT,
                            capture_output=True, text=True, check=True).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
+        spec = ["--", "."] + [f":(exclude){p}" for p in ignore] if ignore else []
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"] + spec,
                                cwd=paths.ROOT, capture_output=True, text=True).stdout.strip()
         return h + ("-dirty" if dirty else "")
     except (subprocess.CalledProcessError, FileNotFoundError):
