@@ -42,6 +42,21 @@ extras:
   gse134432_sox10kd_rnaseq:
     url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE134nnn/GSE134432/suppl/GSE134432_bulkRNASeq_SOX10KD_normalized_counts.tsv.gz
     path: data/raw/geo/GSE134432_bulkRNASeq_SOX10KD_normalized_counts.tsv.gz
+  # Stage 4, step 0 only: GSE210745 (SCENIC+, Bravo Gonzalez-Blas 2023) scATAC/scRNA of 11
+  # melanoma lines, processed files. The two fragment files (765 + 549 MB) are left out
+  # until step 0 shows per-cell line labels exist.
+  gse210745_cell_metadata:
+    url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE210nnn/GSE210745/suppl/GSE210745_mm_lines_cell_metadata.tsv.gz
+    path: data/raw/geo/GSE210745/GSE210745_mm_lines_cell_metadata.tsv.gz
+  gse210745_fragment_counts:
+    url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE210nnn/GSE210745/suppl/GSE210745_mm_lines_fragment_counts.tsv.gz
+    path: data/raw/geo/GSE210745/GSE210745_mm_lines_fragment_counts.tsv.gz
+  gse210745_region_accessibility:
+    url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE210nnn/GSE210745/suppl/GSE210745_mm_lines_region_accessibility_matrix.tsv.gz
+    path: data/raw/geo/GSE210745/GSE210745_mm_lines_region_accessibility_matrix.tsv.gz
+  gse210745_gene_expression:
+    url: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE210nnn/GSE210745/suppl/GSE210745_mm_lines_gene_expression_matrix.tsv.gz
+    path: data/raw/geo/GSE210745/GSE210745_mm_lines_gene_expression_matrix.tsv.gz
 
 paths:
   samples: config/samples.tsv
