@@ -215,3 +215,24 @@ are the reported results. Figure 2 and Figure 3 have not completed a run anywher
   "Restart kernel and run all" in JupyterLab: reported done. Output not seen here.
 - config.yaml: comment on peak_width corrected (midpoint-, not summit-centred); no value changed.
 
+
+## 2026-12-03 — notebook review (laptop + rig, 60aa1c3)
+
+Read the notebook as an examiner would. Changes, no numbers changed:
+- Figure 1: "how it could fail" now quotes the pre-registered H1 criterion (reproducible,
+  high in all 3 INT, low in MEL and MES, beyond held-out lines) and checks each part: the
+  642 set fails "low in MEL" (a third above t in MM011) and is only partly reproducible
+  (2nd without QN). Before, the notebook paraphrased the criterion as a trio ranking.
+- Figure 2: criterion stated as in the brief (INT > MEL and > MES in all 9 folds; the GC
+  background comparison is extra). Fold count written as "4 of the 9 folds, and not with all
+  lines" (was "4 of 10", which mixed the all-lines analysis in with the folds); same fix in README and
+  fig2 summary.md. RXR depletion now set against the RXRG signature of Wouters 2020.
+- Figure 3: "direct SOX10 target" removed; MITF RNA also falls (-2.35, -2.00 log2), so the
+  knockdown cannot separate direct from MITF-mediated effects (also added to fig3
+  summary.md). The MITF-A -> MITF-M control change after a test run is now disclosed.
+- Limitations: no longer claims leave-one-line-out for every figure; says how each figure
+  handles line identity. Note that AGENTS.md asks for 9-fold leave-one-line-out for every
+  intermediate-state claim, which only Figure 2 has.
+- Notebook header ignores changes under notebooks/ when marking -dirty (provenance.git_hash
+  `ignore`); scripts unchanged.
+- Rig: executed in place on a clean checkout of 60aa1c3: 0 errors, 6 images, pytest 11 passed.

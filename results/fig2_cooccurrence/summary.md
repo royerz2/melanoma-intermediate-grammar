@@ -13,8 +13,8 @@ MES-specific and 11.3% of intermediate-shared regions. The intermediate set does
 from the MEL set (odds ratio 0.97, p = 0.89) or the MES set (1.15, p = 0.36), and is not
 enriched over its GC-matched background (8.7%; BH q = 0.14), whereas the MEL, MES and
 intermediate-shared sets all are (q ≤ 0.002). Leaving out one line at a time, the
-intermediate set beats both pure sets in 4 of 10 folds (without MM011, MM031, MM057 or
-MM087) and fails in the other 6, including the all-lines analysis; its size ranges from
+intermediate set beats both pure sets in 4 of the 9 folds (without MM011, MM031, MM057 or
+MM087), not in the other 5, and not in the all-lines analysis (H3 required all 9); its size ranges from
 393 to 2,000 regions across folds. Against its background the intermediate set is enriched
 for AP-1 (log2 0.53, q < 1e-4) and depleted of MITF/TFE (−0.71, q = 0.014) and RXR (−0.62,
 q = 0.0003); SOXE (+0.33), NFAT (+0.16) and EGR (+0.29) are not significant, so the

@@ -110,7 +110,7 @@ figure folder has a `summary.md` with the numbers; `WORKLOG.md` has every run.
 | | hypothesis | verdict |
 |---|---|---|
 | Figure 1 | intermediate accessibility is a MEL/MES mixture (H1) | not rejected: 0.82 MEL + 0.18 MES, R² 0.78; a shared excess of 642 regions is also open in MEL line MM011 and is not robust to normalisation |
-| Figure 2 | intermediate-specific regions combine MEL and AP-1 motifs (H3) | rejected: co-occurrence equals the MEL set (OR 0.97, p = 0.89), INT above both pure sets in 4 of 10 leave-one-line-out folds |
+| Figure 2 | intermediate-specific regions combine MEL and AP-1 motifs (H3) | rejected: co-occurrence equals the MEL set (OR 0.97, p = 0.89), INT above both pure sets in only 4 of 9 leave-one-line-out folds |
 | Figure 3 | LINC00518 is accessible in MEL/INT and closes after SOX10 knockdown (H5) | supported: promoter at 0.43 / 0.55 of 0 h after 72 h, like MITF-M; one control (MLANA in MM087) fails |
 
 The notebook `notebooks/melanoma_intermediate_grammar.ipynb` tells the story and redraws

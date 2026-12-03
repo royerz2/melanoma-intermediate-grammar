@@ -24,7 +24,8 @@ than a failed knockdown. In the same RNA-seq (GSE134432, 72 h), LINC00518 falls 
 2.63 log2 units in MM057 and MM087, and by 0.70 to 3.17 across all six lines tested.
 
 Verdict: H5 is supported. LINC00518 is accessible in MEL and intermediate lines, low in MES,
-and its promoter closes after SOX10 knockdown about as much as MITF-M's.
+and its promoter closes after SOX10 knockdown about as much as MITF-M's. Whether SOX10
+acts directly or through MITF (whose RNA falls 2.4 and 2.0 log2) the knockdown cannot say.
 
 Caveat: the 0 h knockdown libraries have lower background than 24-72 h (genome-wide median
 fold change 1.08-1.15 at later times), which is why fold changes use a pseudocount of 1 and
